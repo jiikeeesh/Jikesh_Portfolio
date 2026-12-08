@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="deskBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="50%" stop-color="#1f2028"/>
+      <stop offset="100%" stop-color="#111116"/>
+    </linearGradient>
+    <linearGradient id="screenGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.08"/>
+    </linearGradient>
+    <radialGradient id="lensGlass" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.8"/>
+      <stop offset="45%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#deskBg)"/>
+  <!-- Soft architectural window light stripe -->
+  <polygon points="0,0 440,0 180,900 0,900" fill="#ffffff" opacity="0.035"/>
+  <!-- Laptop chassis -->
+  <rect x="130" y="150" width="610" height="430" rx="22" fill="#09090b" stroke="#27272a" stroke-width="3"/>
+  <rect x="150" y="170" width="570" height="390" rx="12" fill="#11131a"/>
+  <rect x="150" y="170" width="570" height="390" rx="12" fill="url(#screenGlow)"/>
+  <!-- Code & UI editor chrome -->
+  <circle cx="176" cy="194" r="5" fill="#ef4444" opacity="0.8"/>
+  <circle cx="194" cy="194" r="5" fill="#f59e0b" opacity="0.8"/>
+  <circle cx="212" cy="194" r="5" fill="#22c55e" opacity="0.8"/>
+  <!-- Left sidebar code lines -->
+  <g opacity="0.75">
+    <rect x="176" y="226" width="120" height="10" rx="5" fill="#60a5fa"/>
+    <rect x="176" y="252" width="180" height="8" rx="4" fill="#94a3b8"/>
+    <rect x="196" y="274" width="140" height="8" rx="4" fill="#a78bfa"/>
+    <rect x="196" y="296" width="165" height="8" rx="4" fill="#38bdf8"/>
+    <rect x="176" y="318" width="130" height="8" rx="4" fill="#64748b"/>
+    <rect x="176" y="352" width="155" height="10" rx="5" fill="#34d399"/>
+    <rect x="196" y="376" width="170" height="8" rx="4" fill="#94a3b8"/>
+    <rect x="196" y="398" width="115" height="8" rx="4" fill="#f472b6"/>
+    <rect x="176" y="420" width="145" height="8" rx="4" fill="#64748b"/>
+  </g>
+  <!-- Right preview panel inside laptop -->
+  <rect x="405" y="218" width="290" height="318" rx="12" fill="#181820" stroke="#2e2e3a" stroke-width="1.5"/>
+  <rect x="425" y="238" width="250" height="124" rx="8" fill="#2563eb" opacity="0.28"/>
+  <rect x="425" y="378" width="118" height="118" rx="8" fill="#272732"/>
+  <rect x="557" y="378" width="118" height="118" rx="8" fill="#272732"/>
+  <!-- Laptop base -->
+  <rect x="95" y="588" width="680" height="22" rx="11" fill="#27272a"/>
+  <!-- Mirrorless Camera beside laptop -->
+  <g transform="translate(830, 395)">
+    <rect x="0" y="36" width="240" height="160" rx="22" fill="#111114" stroke="#3f3f46" stroke-width="2.5"/>
+    <rect x="28" y="16" width="54" height="24" rx="6" fill="#27272a"/>
+    <rect x="155" y="22" width="44" height="16" rx="5" fill="#3f3f46"/>
+    <circle cx="122" cy="116" r="64" fill="#18181b" stroke="#52525b" stroke-width="3"/>
+    <circle cx="122" cy="116" r="46" fill="url(#lensGlass)"/>
+    <circle cx="106" cy="100" r="10" fill="#ffffff" opacity="0.35"/>
+    <circle cx="204" cy="64" r="6" fill="#ef4444"/>
+  </g>
+  <!-- Editorial captions -->
+  <g fill="#e4e4e7" opacity="0.65" font-family="system-ui, -apple-system, sans-serif" font-size="14" letter-spacing="3">
+    <text x="56" y="848">STUDIO WORKFLOW • NEXT.JS + VISUAL CRAFT</text>
+    <text x="1144" y="848" text-anchor="end">KATHMANDU</text>
+  </g>
+</svg>

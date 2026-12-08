@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="qBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="qAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#qBg)"/>
+  <!-- Ambient Glows -->
+  <circle cx="240" cy="220" r="220" fill="#6366f1" opacity="0.18"/>
+  <circle cx="980" cy="720" r="240" fill="#ec4899" opacity="0.14"/>
+  <!-- Quiz Card Stage -->
+  <rect x="190" y="100" width="820" height="700" rx="28" fill="#111827" stroke="#2e3650" stroke-width="2"/>
+  <!-- Browser Header -->
+  <rect x="440" y="128" width="320" height="26" rx="13" fill="#1e293b"/>
+  <text x="600" y="145" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">quiz-ha8d.vercel.app</text>
+  <!-- Progress Bar -->
+  <text x="248" y="212" fill="#a5b4fc" font-family="system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="1.5">QUESTION 04 / 10</text>
+  <text x="952" y="212" text-anchor="end" fill="#34d399" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Score: 300</text>
+  <rect x="248" y="228" width="704" height="10" rx="5" fill="#1f2937"/>
+  <rect x="248" y="228" width="310" height="10" rx="5" fill="url(#qAccent)"/>
+  <!-- Question Headline -->
+  <text x="248" y="302" fill="#ffffff" font-family="system-ui, sans-serif" font-size="30" font-weight="700">Interactive Quiz Experience</text>
+  <text x="248" y="338" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="16">Instant feedback, live score tracking, and responsive question flows.</text>
+  <!-- 4 Answer Options -->
+  <rect x="248" y="384" width="704" height="72" rx="16" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="290" cy="420" r="16" fill="#334155"/>
+  <text x="290" y="425" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="700">A</text>
+  <rect x="326" y="412" width="260" height="16" rx="8" fill="#64748b"/>
+
+  <!-- Highlighted Selected Option -->
+  <rect x="248" y="472" width="704" height="72" rx="16" fill="#1e1b4b" stroke="#6366f1" stroke-width="2.5"/>
+  <circle cx="290" cy="508" r="16" fill="#6366f1"/>
+  <text x="290" y="513" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">B</text>
+  <rect x="326" y="500" width="340" height="16" rx="8" fill="#c7d2fe"/>
+  <circle cx="912" cy="508" r="14" fill="#22c55e"/>
+  <path d="M905 508 L910 513 L920 503" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="248" y="560" width="704" height="72" rx="16" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="290" cy="596" r="16" fill="#334155"/>
+  <text x="290" y="601" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="700">C</text>
+  <rect x="326" y="588" width="220" height="16" rx="8" fill="#64748b"/>
+
+  <!-- Next CTA -->
+  <rect x="752" y="680" width="200" height="52" rx="26" fill="url(#qAccent)"/>
+  <text x="852" y="712" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Next Question →</text>
+</svg>

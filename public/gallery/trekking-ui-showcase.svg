@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="stage" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e4e4e9"/>
+      <stop offset="100%" stop-color="#c9cbd6"/>
+    </linearGradient>
+    <linearGradient id="heroCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="60%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <filter id="drop" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#09090b" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#stage)"/>
+  <!-- Desktop browser mockup -->
+  <g filter="url(#drop)">
+    <rect x="96" y="130" width="790" height="530" rx="20" fill="#ffffff"/>
+    <rect x="96" y="130" width="790" height="44" rx="20" fill="#f4f4f5"/>
+    <circle cx="124" cy="152" r="6" fill="#d4d4d8"/>
+    <circle cx="144" cy="152" r="6" fill="#d4d4d8"/>
+    <circle cx="164" cy="152" r="6" fill="#d4d4d8"/>
+    <rect x="330" y="142" width="310" height="20" rx="10" fill="#e4e4e7"/>
+    <!-- Website Hero inside desktop -->
+    <rect x="120" y="192" width="742" height="260" rx="14" fill="url(#heroCard)"/>
+    <path d="M120 412 L260 330 L380 375 L520 278 L650 360 L770 300 L862 365 L862 452 L120 452 Z" fill="#09090b" opacity="0.45"/>
+    <text x="156" y="268" fill="#ffffff" font-family="system-ui, sans-serif" font-size="30" font-weight="700">Touch Paradise Trekking</text>
+    <text x="156" y="302" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="15">Curated Himalayan Expeditions &amp; Alpine Trails</text>
+    <rect x="156" y="324" width="136" height="36" rx="18" fill="#f97316"/>
+    <text x="224" y="347" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Explore Trails</text>
+    <!-- 3 destination cards -->
+    <rect x="120" y="472" width="234" height="162" rx="12" fill="#f4f4f5"/>
+    <rect x="374" y="472" width="234" height="162" rx="12" fill="#f4f4f5"/>
+    <rect x="628" y="472" width="234" height="162" rx="12" fill="#f4f4f5"/>
+    <rect x="136" y="488" width="202" height="88" rx="8" fill="#cbd5e1"/>
+    <rect x="390" y="488" width="202" height="88" rx="8" fill="#bfdbfe"/>
+    <rect x="644" y="488" width="202" height="88" rx="8" fill="#fed7aa"/>
+    <rect x="136" y="590" width="120" height="10" rx="5" fill="#3f3f46"/>
+    <rect x="390" y="590" width="140" height="10" rx="5" fill="#3f3f46"/>
+    <rect x="644" y="590" width="110" height="10" rx="5" fill="#3f3f46"/>
+  </g>
+  <!-- Mobile phone mockup overlapping right -->
+  <g filter="url(#drop)">
+    <rect x="820" y="250" width="268" height="510" rx="36" fill="#09090b"/>
+    <rect x="834" y="266" width="240" height="478" rx="26" fill="#ffffff"/>
+    <rect x="914" y="276" width="80" height="14" rx="7" fill="#18181b"/>
+    <rect x="848" y="308" width="212" height="175" rx="16" fill="url(#heroCard)"/>
+    <text x="866" y="388" fill="#ffffff" font-family="system-ui, sans-serif" font-size="17" font-weight="700">Everest &amp; Annapurna</text>
+    <rect x="866" y="406" width="96" height="28" rx="14" fill="#f97316"/>
+    <rect x="848" y="500" width="98" height="104" rx="12" fill="#f4f4f5"/>
+    <rect x="962" y="500" width="98" height="104" rx="12" fill="#f4f4f5"/>
+    <rect x="848" y="618" width="212" height="106" rx="12" fill="#f4f4f5"/>
+  </g>
+  <g fill="#3f3f46" font-family="system-ui, -apple-system, sans-serif" font-size="14" letter-spacing="3">
+    <text x="96" y="838">RESPONSIVE WEB SHOWCASE • TOUCH PARADISE</text>
+  </g>
+</svg>

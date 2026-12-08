@@ -1,72 +1,140 @@
+import Link from "next/link";
 import Navigation from "../../components/Navigation";
 import Footer from "../../components/Footer";
+import SmoothImage from "../../components/SmoothImage";
+import { PROFILE_META } from "../../lib/gallery";
+
+const SKILLS = [
+  "React & Next.js",
+  "TypeScript",
+  "Tailwind CSS",
+  "UI/UX & Web Design",
+  "Node.js & PostgreSQL",
+  "Photography & Videography",
+];
+
+const EXPERIENCE = [
+  "5+ years building digital products",
+  "Full-stack web architecture",
+  "Visual-first UI/UX engineering",
+  "Editorial photo & video editing",
+  "Agile team collaboration",
+  "Client discovery & delivery",
+];
 
 export default function About() {
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--text-primary)]">
+    <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text-primary)]">
       <Navigation />
 
-      {/* About Section */}
-      <section className="max-w-4xl mx-auto px-6 py-16">
-        <h2 className="text-4xl font-bold mb-8">About Me</h2>
-        
-        {/* Bio paragraphs — raised card */}
-        <div className="neu-raised rounded-2xl p-8 mb-12 space-y-6">
-          <p className="text-lg text-[var(--text-secondary)] leading-relaxed">
-            I am a Computer Science student with a deep passion for engineering robust, scalable software. For me, development goes beyond simply making things work—it is about writing clean, maintainable code that can grow and adapt over time. Whether I am designing complex backend architectures or building interactive full-stack web applications, I take pride in applying foundational computer science principles to solve real-world problems efficiently and elegantly.
-          </p>
-          <p className="text-lg text-[var(--text-secondary)] leading-relaxed">
-            However, my work isn&apos;t strictly driven by logic; I also bring a strong creative eye to the table. With hands-on experience in digital design, polished video editing, and visual media production, I approach frontend development from an artist&apos;s perspective. This creative background gives me a unique advantage when crafting user interfaces. It allows me to build digital experiences that are not just technically sound beneath the surface, but visually stunning, highly intuitive, and engaging for the end user.
-          </p>
-          <p className="text-lg text-[var(--text-secondary)] leading-relaxed">
-            Based in Nepal, I am constantly inspired by the vibrant intersection of technology and art, and I am eager to bring this unique perspective to a broader stage. I am currently seeking software engineering internships, freelance full-stack projects, and creative collaborations where I can fully leverage my blend of code and design. If you are building something exciting and need a developer who cares as much about the user experience as the underlying codebase, I would love to connect.
-          </p>
-        </div>
+      <main className="flex-1">
+        <section className="max-w-5xl mx-auto px-5 md:px-6 py-8 md:py-16">
+          {/* Editorial Intro Header + Portrait */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start mb-12">
+            <div className="md:col-span-4 relative">
+              <div
+                className="pointer-events-none absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-blue-600/25 via-indigo-500/15 to-sky-400/20 blur-xl opacity-75"
+                aria-hidden="true"
+              />
+              <div className="relative p-1.5 rounded-[1.85rem] bg-gradient-to-b from-white/20 via-white/10 to-transparent shadow-xl max-w-xs mx-auto md:max-w-none">
+                <div className="relative aspect-[4/5] rounded-[1.5rem] overflow-hidden ring-1 ring-inset ring-white/15">
+                  <SmoothImage
+                    src={PROFILE_META.avatar}
+                    alt={PROFILE_META.fullName}
+                    sizes="(max-width: 768px) 320px, 340px"
+                    priority
+                    objectPosition="center top"
+                    containerClassName="w-full h-full"
+                    className="contrast-[1.04] saturate-[0.94]"
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-0 portrait-vignette"
+                    aria-hidden="true"
+                  />
+                </div>
+              </div>
+            </div>
 
-        {/* Skills & Experience — two raised cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-4">
-          <div className="neu-raised rounded-2xl p-8">
-            <h3 className="text-2xl font-semibold mb-6">Skills</h3>
-            <ul className="text-[var(--text-secondary)] space-y-4">
-              {[
-                "React & Next.js",
-                "TypeScript",
-                "Tailwind CSS",
-                "Web Design",
-                "Node.js",
-                "Photography & Videography",
-              ].map((skill) => (
-                <li key={skill} className="flex items-center gap-3">
-                  <span className="neu-flat w-7 h-7 rounded-full flex items-center justify-center text-blue-600 dark:text-blue-400 text-sm font-bold shrink-0">
-                    ✓
-                  </span>
-                  {skill}
-                </li>
-              ))}
-            </ul>
+            <div className="md:col-span-8 space-y-5">
+              <div>
+                <p className="text-xs uppercase tracking-[0.2em] font-semibold text-[var(--accent)]">
+                  About Me
+                </p>
+                <h1 className="text-3xl md:text-5xl font-bold tracking-tight mt-2">
+                  Engineering with an artist&apos;s eye.
+                </h1>
+              </div>
+
+              <div className="space-y-4 text-[15px] md:text-base text-[var(--text-secondary)] leading-relaxed">
+                <p>
+                  I am a Computer Science student with a deep passion for engineering
+                  robust, scalable software. For me, development goes beyond simply
+                  making things work—it is about writing clean, maintainable code that
+                  can grow and adapt over time.
+                </p>
+                <p>
+                  My work isn&apos;t strictly driven by logic; I also bring a strong
+                  creative eye to the table. With hands-on experience in digital
+                  design, polished video editing, and photography, I approach frontend
+                  development from a visual storyteller&apos;s perspective.
+                </p>
+                <p>
+                  Based in {PROFILE_META.location}, I am constantly inspired by the
+                  vibrant intersection of technology and art. I am currently open to
+                  software engineering internships, freelance full-stack projects, and
+                  creative collaborations.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link
+                  href="/projects"
+                  className="neu-btn-accent px-6 py-3 rounded-full text-sm font-semibold"
+                >
+                  View Showcase
+                </Link>
+                <Link
+                  href="/contact"
+                  className="neu-btn-secondary px-6 py-3 rounded-full text-sm font-semibold"
+                >
+                  Get in Touch
+                </Link>
+              </div>
+            </div>
           </div>
-          <div className="neu-raised rounded-2xl p-8">
-            <h3 className="text-2xl font-semibold mb-6">Experience</h3>
-            <ul className="text-[var(--text-secondary)] space-y-4">
-              {[
-                "5+ years experience",
-                "Full-stack development",
-                "UI/UX focused development",
-                "Team collaboration",
-                "Project management",
-                "Client communication",
-              ].map((item) => (
-                <li key={item} className="flex items-center gap-3">
-                  <span className="neu-flat w-7 h-7 rounded-full flex items-center justify-center text-blue-600 dark:text-blue-400 text-sm font-bold shrink-0">
-                    •
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
+
+          {/* Skills & Experience Bento Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="surface-card rounded-3xl p-7">
+              <h2 className="text-xl font-bold tracking-tight mb-5">Skills &amp; Craft</h2>
+              <ul className="space-y-3.5 text-sm md:text-base text-[var(--text-secondary)]">
+                {SKILLS.map((skill) => (
+                  <li key={skill} className="flex items-center gap-3">
+                    <span className="w-6 h-6 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center text-xs font-bold shrink-0">
+                      ✓
+                    </span>
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="surface-card rounded-3xl p-7">
+              <h2 className="text-xl font-bold tracking-tight mb-5">Experience</h2>
+              <ul className="space-y-3.5 text-sm md:text-base text-[var(--text-secondary)]">
+                {EXPERIENCE.map((item) => (
+                  <li key={item} className="flex items-center gap-3">
+                    <span className="w-6 h-6 rounded-full bg-[var(--surface-subtle)] border border-[var(--border)] text-[var(--accent)] flex items-center justify-center text-xs font-bold shrink-0">
+                      •
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <Footer />
     </div>

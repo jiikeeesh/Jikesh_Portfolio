@@ -16,6 +16,36 @@
     "visible": true
   },
   {
+    "id": 2,
+    "title": "CDash",
+    "description": "A sleek, responsive dashboard web application built for clean data presentation, fast navigation, and modern UI interactions.",
+    "tech": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript"
+    ],
+    "link": "https://cdash-chi.vercel.app/",
+    "github": "#",
+    "categories": ["code", "creative"],
+    "visible": true
+  },
+  {
+    "id": 3,
+    "title": "Quiz App",
+    "description": "An interactive web quiz application featuring smooth question flows, instant feedback, live score tracking, and a responsive interface.",
+    "tech": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "link": "https://quiz-ha8d.vercel.app/",
+    "github": "#",
+    "categories": ["code"],
+    "visible": true
+  },
+  {
     "id": 4,
     "title": "Portfolio Website",
     "description": "A modern portfolio website showcasing projects with smooth animations, dark mode support, and responsive design.",
@@ -23,11 +53,11 @@
       "Next.js",
       "React",
       "Tailwind CSS",
-      "Framer Motion"
+      "TypeScript"
     ],
     "link": "http://jikeshlotamang.com.np",
     "github": "#",
-    "categories": ["code"],
+    "categories": ["code", "creative"],
     "visible": true
   }
 ]

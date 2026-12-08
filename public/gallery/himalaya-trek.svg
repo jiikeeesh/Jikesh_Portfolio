@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="45%" stop-color="#312e81"/>
+      <stop offset="72%" stop-color="#c2410c"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="68%" cy="56%" r="32%">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#fb923c" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.75"/>
+      <stop offset="35%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="mtnNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#05070d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#sky)"/>
+  <rect width="1200" height="900" fill="url(#sun)"/>
+  <!-- Distant Annapurna Ridge -->
+  <path d="M0 540 L140 430 L260 475 L410 310 L535 420 L690 250 L820 390 L980 295 L1120 410 L1200 370 L1200 900 L0 900 Z" fill="url(#mtnFar)"/>
+  <!-- Snow highlights catching golden hour -->
+  <path d="M410 310 L465 365 L425 385 L385 355 Z" fill="#fef3c7" opacity="0.85"/>
+  <path d="M690 250 L755 320 L705 345 L655 310 Z" fill="#fde68a" opacity="0.9"/>
+  <path d="M980 295 L1045 355 L995 375 L945 340 Z" fill="#fed7aa" opacity="0.8"/>
+  <!-- Mid-ground alpine ridge -->
+  <path d="M0 640 L190 520 L370 600 L560 490 L760 585 L940 480 L1200 590 L1200 900 L0 900 Z" fill="url(#mtnMid)"/>
+  <!-- Foreground silhouette & trail -->
+  <path d="M0 730 Q260 660 520 740 T1200 710 L1200 900 L0 900 Z" fill="url(#mtnNear)"/>
+  <path d="M470 900 Q540 810 615 760 T735 695" fill="none" stroke="#f59e0b" stroke-width="3" stroke-opacity="0.45" stroke-dasharray="8 10"/>
+  <!-- Subtle editorial frame details -->
+  <g fill="#ffffff" opacity="0.72" font-family="system-ui, -apple-system, sans-serif" font-size="14" letter-spacing="3">
+    <text x="56" y="844">ANNAPURNA MASSIF • 28.5961° N</text>
+    <text x="1144" y="844" text-anchor="end">35MM • GOLDEN HOUR</text>
+  </g>
+</svg>

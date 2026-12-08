@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090d1a"/>
+      <stop offset="55%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#3b1d38"/>
+    </linearGradient>
+    <radialGradient id="lantern1" cx="35%" cy="58%" r="24%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#f97316" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lantern2" cx="68%" cy="60%" r="22%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#ea580c" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wetStreet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#18122b"/>
+      <stop offset="100%" stop-color="#09090f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#duskSky)"/>
+  <rect width="1200" height="900" fill="url(#lantern1)"/>
+  <rect width="1200" height="900" fill="url(#lantern2)"/>
+  <!-- Pagoda Temple Silhouette -->
+  <g fill="#0c0a15">
+    <!-- Top spire -->
+    <polygon points="600,150 612,235 588,235"/>
+    <!-- Tier 3 roof -->
+    <path d="M475 280 Q600 245 725 280 L690 295 L510 295 Z"/>
+    <rect x="528" y="295" width="144" height="65"/>
+    <!-- Tier 2 roof -->
+    <path d="M415 395 Q600 350 785 395 L745 415 L455 415 Z"/>
+    <rect x="480" y="415" width="240" height="88"/>
+    <!-- Tier 1 roof -->
+    <path d="M340 538 Q600 482 860 538 L815 562 L385 562 Z"/>
+    <rect x="425" y="562" width="350" height="128"/>
+    <!-- Flanking Newari facades -->
+    <rect x="0" y="340" width="275" height="350"/>
+    <rect x="925" y="320" width="275" height="370"/>
+  </g>
+  <!-- Warm glowing temple windows & lanterns -->
+  <g fill="#fbbf24" opacity="0.9">
+    <rect x="555" y="438" width="22" height="32" rx="3"/>
+    <rect x="589" y="438" width="22" height="32" rx="3"/>
+    <rect x="623" y="438" width="22" height="32" rx="3"/>
+    <circle cx="420" cy="522" r="10"/>
+    <circle cx="780" cy="522" r="10"/>
+    <rect x="115" y="430" width="44" height="58" rx="4" opacity="0.7"/>
+    <rect x="1030" y="420" width="44" height="58" rx="4" opacity="0.7"/>
+  </g>
+  <!-- Rain-slicked cobblestone plaza & reflections -->
+  <rect x="0" y="690" width="1200" height="210" fill="url(#wetStreet)"/>
+  <ellipse cx="420" cy="765" rx="95" ry="18" fill="#f59e0b" opacity="0.22"/>
+  <ellipse cx="780" cy="770" rx="85" ry="16" fill="#fbbf24" opacity="0.2"/>
+  <ellipse cx="600" cy="790" rx="140" ry="22" fill="#f97316" opacity="0.16"/>
+  <g fill="#ffffff" opacity="0.68" font-family="system-ui, -apple-system, sans-serif" font-size="14" letter-spacing="3">
+    <text x="56" y="852">KATHMANDU DURBAR SQUARE • DUSK</text>
+    <text x="1144" y="852" text-anchor="end">STREET SERIES • NEPAL</text>
+  </g>
+</svg>

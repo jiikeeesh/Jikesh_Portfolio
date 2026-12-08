@@ -2,51 +2,62 @@
 /* Dark mode: responds to next-themes .dark class only (next-themes handles OS preference) */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ─── Light Mode Color Tokens ─────────────────────────────────────── */
+/* ─── Light Mode Design Tokens ────────────────────────────────────── */
 :root {
-  /* Core surfaces — tuned for Neumorphism (soft off-white) */
-  --background: #f0f0f3;
-  --surface:    #e8e8ec;
-  --foreground: #1d1d20;
+  --background:     #f6f6f8;
+  --surface:        #ffffff;
+  --surface-subtle: #ededf0;
+  --foreground:     #111114;
 
   /* Text hierarchy */
-  --text-primary:   #111111;
+  --text-primary:   #111114;
   --text-secondary: #52525b;
-  --text-muted:     #a1a1aa;
+  --text-muted:     #71717a;
 
   /* Accents */
-  --accent:        #2563eb;
-  --accent-hover:  #1d4ed8;
+  --accent:         #2563eb;
+  --accent-hover:   #1d4ed8;
+  --accent-soft:    rgba(37, 99, 235, 0.1);
 
-  /* Borders */
-  --border:        #d8d8de;
+  /* Borders & glass */
+  --border:         rgba(17, 17, 20, 0.08);
+  --border-strong:  rgba(17, 17, 20, 0.15);
+  --glass-bg:       rgba(255, 255, 255, 0.82);
 
-  /* ─── Neumorphic Shadow Tokens ── */
+  /* Skeleton shimmer */
+  --skeleton-base:  #e5e5ea;
+  --skeleton-shine: #f3f3f6;
+
+  /* Neumorphic shadow tokens (kept for admin & tactile controls) */
   --neu-shadow-light: #ffffff;
-  --neu-shadow-dark:  #c4c4cc;
+  --neu-shadow-dark:  #d1d1d9;
 }
 
-/* ─── Dark Mode Color Tokens ──────────────────────────────────────── */
+/* ─── Dark Mode Design Tokens ─────────────────────────────────────── */
 .dark {
-  --background: #1a1a1f;
-  --surface:    #222228;
-  --foreground: #ededed;
+  --background:     #0b0b0e;
+  --surface:        #141419;
+  --surface-subtle: #1c1c24;
+  --foreground:     #f4f4f6;
 
   --text-primary:   #fafafa;
   --text-secondary: #a1a1aa;
   --text-muted:     #71717a;
 
-  --accent:        #3b82f6;
-  --accent-hover:  #60a5fa;
+  --accent:         #3b82f6;
+  --accent-hover:   #60a5fa;
+  --accent-soft:    rgba(59, 130, 246, 0.14);
 
-  --border:        #2e2e36;
+  --border:         rgba(255, 255, 255, 0.08);
+  --border-strong:  rgba(255, 255, 255, 0.16);
+  --glass-bg:       rgba(17, 17, 22, 0.82);
 
-  /* ─── Neumorphic Shadow Tokens ── */
-  --neu-shadow-light: #252530;
-  --neu-shadow-dark:  #0d0d12;
+  --skeleton-base:  #1b1b22;
+  --skeleton-shine: #272732;
+
+  --neu-shadow-light: #1f1f28;
+  --neu-shadow-dark:  #050508;
 }
-
-
 
 @theme inline {
   --color-background: var(--background);
@@ -56,18 +67,19 @@
 }
 
 /* ─── Base Styles ─────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: background-color 280ms ease, color 200ms ease;
+  overflow-x: hidden;
 }
 
-/* ─── Smooth Theme Transition ─────────────────────────────────────── */
-body {
-  transition: background-color 300ms ease, color 200ms ease;
-}
-
-/* Exempt elements where transitions would be distracting */
 input,
 textarea,
 select,
@@ -79,205 +91,289 @@ button,
     color            150ms ease,
     box-shadow       200ms ease,
     opacity          150ms ease,
-    transform        200ms ease;
+    transform        200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─── Modern Editorial Surfaces & Visual Utilities ────────────────── */
+.surface-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -12px rgba(0, 0, 0, 0.08);
+}
+
+.dark .surface-card {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px -12px rgba(0, 0, 0, 0.5);
+}
+
+.surface-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--border);
+}
+
+/* Instagram-style Story Highlight Gradient Ring */
+.story-ring {
+  background: linear-gradient(135deg, #f59e0b 0%, #ec4899 50%, #6366f1 100%);
+}
+
+.story-ring-muted {
+  background: var(--border-strong);
+}
+
+/* Hide scrollbars cleanly for horizontal carousels & story highlights */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hardware-accelerated Skeleton Shimmer */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--skeleton-base);
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--skeleton-shine) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+/* Hardware-accelerated Entrance Animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalZoomIn {
+  from {
+    opacity: 0;
+    transform: scale3d(0.96, 0.96, 1);
+  }
+  to {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-backdrop {
+  animation: modalFadeIn 220ms ease-out both;
+}
+
+.animate-modal-content {
+  animation: modalZoomIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Safe area padding for sticky mobile bottom nav */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Editorial Portrait Studio Vignette & Architectural Grid */
+.portrait-vignette {
+  background:
+    radial-gradient(ellipse 85% 75% at 50% 38%, transparent 42%, rgba(7, 10, 24, 0.58) 100%),
+    linear-gradient(to top, rgba(7, 10, 22, 0.88) 0%, rgba(7, 10, 22, 0.25) 34%, transparent 62%);
+}
+
+.hero-dot-grid {
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 35%, transparent 100%);
+}
+
+/* ─── Reduced Motion Support (Accessibility) ──────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .skeleton-shimmer::after {
+    animation: none;
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════════════ */
-/* ═══ Neumorphic Utility Classes ══════════════════════════════════════ */
+/* ═══ Neumorphic Utility Classes (preserved for Admin & tactile UI) ══ */
 /* ═══════════════════════════════════════════════════════════════════ */
 
-/* ── Raised: element extrudes from the page surface ── */
 .neu-raised {
-  background: var(--background);
+  background: var(--surface);
+  border: 1px solid var(--border);
   box-shadow:
-    6px 6px 14px var(--neu-shadow-dark),
-    -6px -6px 14px var(--neu-shadow-light);
-  border: none;
+    6px 6px 16px var(--neu-shadow-dark),
+    -4px -4px 12px var(--neu-shadow-light);
 }
 
 .neu-raised:hover {
   box-shadow:
-    9px 9px 20px var(--neu-shadow-dark),
-    -9px -9px 20px var(--neu-shadow-light);
+    8px 8px 22px var(--neu-shadow-dark),
+    -6px -6px 16px var(--neu-shadow-light);
 }
 
-/* ── Inset: element is pressed into the surface (inputs, troughs) ── */
 .neu-inset {
   background: var(--background);
+  border: 1px solid var(--border);
   box-shadow:
-    inset 4px 4px 10px var(--neu-shadow-dark),
-    inset -4px -4px 10px var(--neu-shadow-light);
-  border: none;
+    inset 3px 3px 8px var(--neu-shadow-dark),
+    inset -3px -3px 8px var(--neu-shadow-light);
 }
 
-/* Accent ring on focus for inset elements (e.g., inputs) */
 .neu-inset:focus,
 .neu-inset:focus-within {
   outline: none;
+  border-color: var(--accent);
   box-shadow:
-    inset 4px 4px 10px var(--neu-shadow-dark),
-    inset -4px -4px 10px var(--neu-shadow-light),
-    0 0 0 2.5px var(--accent);
+    inset 3px 3px 8px var(--neu-shadow-dark),
+    inset -3px -3px 8px var(--neu-shadow-light),
+    0 0 0 2px var(--accent-soft);
 }
 
-/* ── Flat: barely raised, subtle — for chips/badges ── */
 .neu-flat {
-  background: var(--background);
-  box-shadow:
-    3px 3px 7px var(--neu-shadow-dark),
-    -3px -3px 7px var(--neu-shadow-light);
-  border: none;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
 }
 
-/* ── Surface: for full-width nav/footer (no border-radius) ── */
 .neu-surface {
-  background: var(--background);
-  box-shadow:
-    0 4px 12px var(--neu-shadow-dark),
-    0 -2px 8px var(--neu-shadow-light);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
 }
 
-/* ── Accent Button: blue CTA that lifts on hover ── */
 .neu-btn-accent {
   background: var(--accent);
   color: #ffffff;
-  display: inline-block;
-  box-shadow:
-    4px 4px 12px var(--neu-shadow-dark),
-    -4px -4px 12px var(--neu-shadow-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px -6px rgba(37, 99, 235, 0.55);
 }
 
 .neu-btn-accent:hover {
   background: var(--accent-hover);
-  box-shadow:
-    7px 7px 18px var(--neu-shadow-dark),
-    -7px -7px 18px var(--neu-shadow-light);
-  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -6px rgba(37, 99, 235, 0.65);
+  transform: translateY(-1px);
 }
 
 .neu-btn-accent:active {
   transform: translateY(0);
-  box-shadow:
-    inset 2px 2px 6px rgba(0, 0, 0, 0.3),
-    -2px -2px 6px var(--neu-shadow-light);
 }
 
-/* ── Secondary Button: surface-tone, lifted ── */
 .neu-btn-secondary {
-  background: var(--background);
+  background: var(--surface);
   color: var(--text-primary);
-  display: inline-block;
-  box-shadow:
-    4px 4px 12px var(--neu-shadow-dark),
-    -4px -4px 12px var(--neu-shadow-light);
+  border: 1px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .neu-btn-secondary:hover {
-  box-shadow:
-    7px 7px 18px var(--neu-shadow-dark),
-    -7px -7px 18px var(--neu-shadow-light);
-  transform: translateY(-2px);
+  background: var(--surface-subtle);
+  transform: translateY(-1px);
 }
 
 .neu-btn-secondary:active {
   transform: translateY(0);
-  box-shadow:
-    inset 2px 2px 6px var(--neu-shadow-dark),
-    inset -2px -2px 6px var(--neu-shadow-light);
 }
 
-/* ── Icon Button: for social/action icons ── */
 .neu-icon-btn {
-  background: var(--background);
-  box-shadow:
-    4px 4px 10px var(--neu-shadow-dark),
-    -4px -4px 10px var(--neu-shadow-light);
+  background: var(--surface);
+  border: 1px solid var(--border);
 }
 
 .neu-icon-btn:hover {
-  box-shadow:
-    6px 6px 16px var(--neu-shadow-dark),
-    -6px -6px 16px var(--neu-shadow-light);
-  transform: translateY(-3px);
-}
-
-.neu-icon-btn:active {
-  box-shadow:
-    inset 3px 3px 8px var(--neu-shadow-dark),
-    inset -3px -3px 8px var(--neu-shadow-light);
-  transform: translateY(0);
-}
-
-/* ═══════════════════════════════════════════════════════════════════ */
-/* ═══ Floating Island Navbar — 5-State System ═════════════════════════ */
-/* ═══════════════════════════════════════════════════════════════════ */
-
-/* ① THE ISLAND — Detached, heavily-rounded, extruded above the page */
-.neu-nav-island {
-  background: var(--background);
-  border-radius: 20px;
-  box-shadow:
-    10px 10px 28px var(--neu-shadow-dark),
-    -10px -10px 28px var(--neu-shadow-light);
-}
-
-/* ② RESTING FLAT — Zero shadow; link is flush with island material */
-.neu-nav-link {
-  background: transparent;
-  border-radius: 10px;
-  box-shadow: none;
-  transition: box-shadow 200ms ease, transform 200ms ease, color 150ms ease;
-}
-
-/* ③ CONVEX LIFT — Hover gently raises the link out of the surface */
-.neu-nav-link:hover {
-  box-shadow:
-    4px 4px 10px var(--neu-shadow-dark),
-    -4px -4px 10px var(--neu-shadow-light);
-  transform: translateY(-1px);
-}
-
-/* ④ CONCAVE INSET — Active page link is carved into the material */
-.neu-nav-link-active {
-  background: var(--background);
-  border-radius: 10px;
-  box-shadow:
-    inset 3px 3px 8px var(--neu-shadow-dark),
-    inset -3px -3px 8px var(--neu-shadow-light);
-  /* Override hover: active item should never lift */
-  transition: none;
-}
-
-/* Ensure hover on active does NOT lift the inset */
-.neu-nav-link-active:hover {
-  box-shadow:
-    inset 3px 3px 8px var(--neu-shadow-dark),
-    inset -3px -3px 8px var(--neu-shadow-light);
-  transform: none;
-}
-
-/* ⑤ RAISED PILL CTA — Always extruded; accent text demands attention */
-.neu-nav-cta {
-  background: var(--background);
-  border-radius: 9999px;
-  color: var(--accent);
-  font-weight: 700;
-  box-shadow:
-    5px 5px 12px var(--neu-shadow-dark),
-    -5px -5px 12px var(--neu-shadow-light);
-  transition: box-shadow 200ms ease, transform 200ms ease;
-}
-
-.neu-nav-cta:hover {
-  box-shadow:
-    8px 8px 18px var(--neu-shadow-dark),
-    -8px -8px 18px var(--neu-shadow-light);
+  background: var(--surface-subtle);
   transform: translateY(-2px);
 }
 
-.neu-nav-cta:active {
-  box-shadow:
-    inset 3px 3px 7px var(--neu-shadow-dark),
-    inset -3px -3px 7px var(--neu-shadow-light);
+.neu-icon-btn:active {
   transform: translateY(0);
+}
+
+.neu-nav-island {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  box-shadow: 0 8px 30px -12px rgba(0, 0, 0, 0.16);
+}
+
+.neu-nav-link {
+  background: transparent;
+  border-radius: 9999px;
+  transition: background-color 180ms ease, color 150ms ease, transform 180ms ease;
+}
+
+.neu-nav-link:hover {
+  background: var(--surface-subtle);
+}
+
+.neu-nav-link-active {
+  background: var(--text-primary);
+  color: var(--background) !important;
+  border-radius: 9999px;
+}
+
+.neu-nav-cta {
+  background: var(--accent);
+  border-radius: 9999px;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.5);
+  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.neu-nav-cta:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.6);
 }
