@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { promises as fs } from "fs";
 import path from "path";
-import { usePostgres, getSQL, ensureTables } from "../../../../lib/db";
+import { usePostgres as isPostgresConfigured, getSQL, ensureTables } from "../../../../lib/db";
 
 export async function GET(
   _request: Request,
@@ -9,7 +9,7 @@ export async function GET(
 ) {
   const { key } = await context.params;
 
-  if (usePostgres()) {
+  if (isPostgresConfigured()) {
     try {
       await ensureTables();
       const sql = getSQL();
@@ -62,7 +62,7 @@ export async function PUT(
 ) {
   const { key } = await context.params;
 
-  if (!usePostgres()) {
+  if (!isPostgresConfigured()) {
     return NextResponse.json(
       { error: "Database not configured" },
       { status: 500 }
