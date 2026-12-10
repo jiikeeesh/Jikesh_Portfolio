@@ -67,7 +67,8 @@ function LightboxModal({
   const isPortrait =
     activeImage.src.includes("profile.png") ||
     activeImage.src.includes("jikesh.png") ||
-    activeImage.src.includes("Jikesh.jpg");
+    activeImage.src.includes("Jikesh.jpg") ||
+    activeImage.src.includes("profile-avatar");
   const isCutout =
     activeImage.src.includes("profile.png") || activeImage.src.includes("jikesh.png");
 

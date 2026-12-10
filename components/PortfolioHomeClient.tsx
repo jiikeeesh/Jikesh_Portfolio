@@ -104,7 +104,7 @@ export default function PortfolioHomeClient() {
               <p className="text-lg text-[var(--text-secondary)] max-w-xl leading-relaxed">
                 A Computer Science student building scalable full-stack web
                 applications and crafting atmospheric photography &amp; visual media
-                from Kathmandu, Nepal.
+                from {PROFILE_META.location}.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -275,7 +275,8 @@ export default function PortfolioHomeClient() {
               const isPortrait =
                 cover.src.includes("profile.png") ||
                 cover.src.includes("jikesh.png") ||
-                cover.src.includes("Jikesh.jpg");
+                cover.src.includes("Jikesh.jpg") ||
+                cover.src.includes("profile-avatar");
               const isCutout =
                 cover.src.includes("profile.png") ||
                 cover.src.includes("jikesh.png");

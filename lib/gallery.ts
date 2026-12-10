@@ -14,7 +14,7 @@ export interface ProjectRecord {
   categories?: string[];
   category?: string;
   visible?: boolean;
-  images?: GalleryImage[];
+  images?: Array<string | GalleryImage>;
 }
 
 export interface ShowcaseItem {
@@ -47,11 +47,11 @@ export const PROFILE_META = {
   fullName: "Jikesh Lo Tamang",
   handle: "jiikeeesh",
   role: "CS Student • Full-Stack Developer & Visual Creator",
-  location: "Kathmandu, Nepal",
-  avatar: "/Jikesh.jpg",
-  heroPortrait: "/Jikesh.jpg",
+  location: "Lalitpur, Nepal",
+  avatar: "/api/media/profile-avatar",
+  heroPortrait: "/api/media/profile-avatar",
   bio: "Bridging logic and visual storytelling. Building scalable Next.js applications & polished digital experiences.",
-  email: "jiikeeeshphotography@gmail.com",
+  email: "info@jikeshlotamang.com.np",
   instagram: "https://www.instagram.com/jiikeeesh/",
   github: "https://github.com/jiikeeesh",
   stats: [
@@ -70,7 +70,7 @@ export const PORTRAIT_LIGHTBOX_ITEM: ShowcaseItem = {
   tech: ["Next.js", "React", "TypeScript", "UI/UX"],
   images: [
     {
-      src: "/Jikesh.jpg",
+      src: "/api/media/profile-avatar",
       alt: "Portrait of Jikesh Lo Tamang",
       caption: `${PROFILE_META.fullName} — ${PROFILE_META.location}`,
     },
@@ -152,10 +152,25 @@ export const FEATURED_PROJECTS: ProjectRecord[] = [
   },
 ];
 
-/** Maps projects to visual showcase artwork when DB rows do not include images */
+/** Maps projects to uploaded Neon images first, falling back to showcase artwork */
 function resolveProjectImages(project: ProjectRecord): GalleryImage[] {
   if (project.images && project.images.length > 0) {
-    return project.images;
+    const normalized: GalleryImage[] = project.images
+      .map((entry, idx) => {
+        if (typeof entry === "string") {
+          const trimmed = entry.trim();
+          if (!trimmed) return null;
+          return {
+            src: trimmed,
+            alt: `${project.title} photo ${idx + 1}`,
+            caption: project.title,
+          };
+        }
+        return entry;
+      })
+      .filter((img): img is GalleryImage => img !== null);
+
+    if (normalized.length > 0) return normalized;
   }
 
   const lowerTitle = project.title.toLowerCase();
@@ -204,7 +219,7 @@ function resolveProjectImages(project: ProjectRecord): GalleryImage[] {
         caption: "Modern editorial portfolio built with Next.js & Tailwind CSS",
       },
       {
-        src: "/Jikesh.jpg",
+        src: "/api/media/profile-avatar",
         alt: "Portrait of Jikesh Lo Tamang",
         caption: "Visual-first personal brand & mobile-native feed",
       },

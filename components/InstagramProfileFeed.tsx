@@ -183,7 +183,9 @@ export default function InstagramProfileFeed({
                     sizes="60px"
                     studioBackdrop={cat.cover.includes("profile.png")}
                     objectPosition={
-                      cat.cover.includes("profile.png") || cat.cover.includes("Jikesh.jpg")
+                      cat.cover.includes("profile.png") ||
+                      cat.cover.includes("Jikesh.jpg") ||
+                      cat.cover.includes("profile-avatar")
                         ? "center top"
                         : "center"
                     }
@@ -277,7 +279,8 @@ export default function InstagramProfileFeed({
             const isPortrait =
               cover.src.includes("profile.png") ||
               cover.src.includes("jikesh.png") ||
-              cover.src.includes("Jikesh.jpg");
+              cover.src.includes("Jikesh.jpg") ||
+              cover.src.includes("profile-avatar");
             const isCutout =
               cover.src.includes("profile.png") || cover.src.includes("jikesh.png");
             return (

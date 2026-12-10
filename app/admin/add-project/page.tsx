@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import ProjectImageUploader from "../../../components/ProjectImageUploader";
 
 const CATEGORIES = [
   { value: "code",       label: "Code & Logic",      emoji: "💻" },
@@ -30,6 +31,7 @@ export default function AddProjectPage() {
     link: "",
     github: "",
     categories: ["code"] as string[],
+    images: [] as string[],
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -63,6 +65,7 @@ export default function AddProjectPage() {
         link: formData.link || "#",
         github: formData.github || "#",
         categories: formData.categories,
+        images: formData.images,
       };
 
       const res = await fetch("/api/projects", {
@@ -74,7 +77,7 @@ export default function AddProjectPage() {
       if (!res.ok) throw new Error("Failed to add project");
 
       setSuccess(true);
-      setFormData({ title: "", description: "", tech: "", link: "", github: "", categories: ["code"] });
+      setFormData({ title: "", description: "", tech: "", link: "", github: "", categories: ["code"], images: [] });
       setTimeout(() => { router.push("/admin/manage-projects"); router.refresh(); }, 2000);
     } catch (err: any) {
       setError(err.message || "An error occurred");
@@ -185,6 +188,12 @@ export default function AddProjectPage() {
                   className={inputClass} placeholder="https://github.com/..." />
               </div>
             </div>
+
+            {/* Project Photos (stored in Neon DB) */}
+            <ProjectImageUploader
+              images={formData.images}
+              onChange={(images) => setFormData((prev) => ({ ...prev, images }))}
+            />
 
             <div className="pt-2">
               <button type="submit" disabled={loading}

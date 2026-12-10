@@ -29,6 +29,10 @@ export default function SmoothImage({
   const [hasError, setHasError] = useState(false);
 
   const isSvg = src.toLowerCase().endsWith(".svg");
+  const isDataUrl = src.startsWith("data:");
+  const isExternal = src.startsWith("http://") || src.startsWith("https://");
+  const isApiMedia = src.startsWith("/api/media/");
+  const shouldBypassOptimizer = isSvg || isDataUrl || isExternal || isApiMedia;
 
   return (
     <div
@@ -58,7 +62,7 @@ export default function SmoothImage({
           sizes={sizes}
           priority={priority}
           loading={priority ? "eager" : "lazy"}
-          unoptimized={isSvg}
+          unoptimized={shouldBypassOptimizer}
           onLoad={() => setLoaded(true)}
           onError={() => setHasError(true)}
           style={{ objectPosition }}

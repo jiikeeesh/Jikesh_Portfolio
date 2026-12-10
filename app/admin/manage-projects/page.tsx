@@ -13,6 +13,7 @@ interface Project {
   categories?: string[];
   category?: string;
   visible?: boolean;
+  images?: string[];
 }
 
 export default function ManageProjectsPage() {
@@ -148,7 +149,22 @@ export default function ManageProjectsPage() {
                         }`}
                       >
                         <td className="p-4">
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-3">
+                            {project.images && project.images.length > 0 && (
+                              <div className="relative w-12 h-9 rounded-lg overflow-hidden border border-[var(--border)] shrink-0 bg-[var(--surface-subtle)]">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={project.images[0]}
+                                  alt={project.title}
+                                  className="w-full h-full object-cover"
+                                />
+                                {project.images.length > 1 && (
+                                  <span className="absolute bottom-0.5 right-0.5 px-1 rounded bg-black/70 text-[9px] text-white font-mono">
+                                    +{project.images.length - 1}
+                                  </span>
+                                )}
+                              </div>
+                            )}
                             {!isVisible && (
                               <span className="text-xs px-2 py-0.5 neu-flat rounded-full text-[var(--text-muted)] font-medium">
                                 Hidden

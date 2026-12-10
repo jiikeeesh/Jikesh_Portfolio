@@ -60,7 +60,8 @@ export default function PhotoCarousel({
           const isPortrait =
             img.src.includes("profile.png") ||
             img.src.includes("jikesh.png") ||
-            img.src.includes("Jikesh.jpg");
+            img.src.includes("Jikesh.jpg") ||
+            img.src.includes("profile-avatar");
           const isCutout =
             img.src.includes("profile.png") || img.src.includes("jikesh.png");
           return (

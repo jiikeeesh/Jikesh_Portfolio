@@ -47,12 +47,15 @@ export async function ensureTables() {
       link TEXT DEFAULT '#',
       github TEXT DEFAULT '#',
       categories TEXT[] DEFAULT '{code}',
-      visible BOOLEAN DEFAULT TRUE
+      visible BOOLEAN DEFAULT TRUE,
+      images TEXT[] DEFAULT '{}'
     )
   `;
   await sql`ALTER TABLE projects ADD COLUMN IF NOT EXISTS visible BOOLEAN DEFAULT TRUE`;
   // Migrate: add categories column if not present
   await sql`ALTER TABLE projects ADD COLUMN IF NOT EXISTS categories TEXT[] DEFAULT '{code}'`;
+  // Migrate: add images column if not present (stores compressed base64 data URLs or image paths)
+  await sql`ALTER TABLE projects ADD COLUMN IF NOT EXISTS images TEXT[] DEFAULT '{}'`;
   // Migrate: if legacy 'category' column still exists, populate 'categories' from it then drop
   try {
     await sql`
@@ -68,6 +71,14 @@ export async function ensureTables() {
       description TEXT DEFAULT '',
       price NUMERIC DEFAULT 0,
       image TEXT DEFAULT ''
+    )
+  `;
+  await sql`
+    CREATE TABLE IF NOT EXISTS site_media (
+      key TEXT PRIMARY KEY,
+      mime_type TEXT NOT NULL,
+      data TEXT NOT NULL,
+      updated_at TIMESTAMPTZ DEFAULT NOW()
     )
   `;
 }

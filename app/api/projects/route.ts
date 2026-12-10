@@ -58,8 +58,12 @@ export async function POST(request: Request) {
       await ensureTables();
       const sql = getSQL();
       
+      const images = Array.isArray(newProject.images)
+        ? newProject.images.filter((img: unknown): img is string => typeof img === "string" && img.trim().length > 0)
+        : [];
+
       const rows = await sql`
-        INSERT INTO projects (title, description, tech, link, github, categories, visible)
+        INSERT INTO projects (title, description, tech, link, github, categories, visible, images)
         VALUES (
           ${newProject.title},
           ${newProject.description},
@@ -67,7 +71,8 @@ export async function POST(request: Request) {
           ${newProject.link || '#'},
           ${newProject.github || '#'},
           ${newProject.categories || ['code']},
-          ${newProject.visible !== false}
+          ${newProject.visible !== false},
+          ${images}
         )
         RETURNING *
       `;
@@ -79,6 +84,7 @@ export async function POST(request: Request) {
         ...newProject,
         id: maxId + 1,
         categories: newProject.categories || ['code'],
+        images: Array.isArray(newProject.images) ? newProject.images : [],
       };
       projects.push(projectWithId);
       const success = await saveProjectsLocal(projects);
@@ -147,6 +153,10 @@ export async function PUT(request: Request) {
     if (usePostgres()) {
       await ensureTables();
       const sql = getSQL();
+      const images = Array.isArray(updatedProject.images)
+        ? updatedProject.images.filter((img: unknown): img is string => typeof img === "string" && img.trim().length > 0)
+        : [];
+
       const rows = await sql`
         UPDATE projects
         SET title = ${updatedProject.title},
@@ -155,7 +165,8 @@ export async function PUT(request: Request) {
             link = ${updatedProject.link || '#'},
             github = ${updatedProject.github || '#'},
             categories = ${updatedProject.categories || ['code']},
-            visible = ${updatedProject.visible !== false}
+            visible = ${updatedProject.visible !== false},
+            images = ${images}
         WHERE id = ${id}
         RETURNING *
       `;

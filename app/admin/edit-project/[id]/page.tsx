@@ -3,6 +3,7 @@
 import { useState, useEffect, use } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import ProjectImageUploader from "../../../../components/ProjectImageUploader";
 
 const CATEGORIES = [
   { value: "code",       label: "Code & Logic",      emoji: "💻" },
@@ -23,6 +24,7 @@ interface Project {
   categories?: string[];
   category?: string;
   visible?: boolean;
+  images?: string[];
 }
 
 const inputClass =
@@ -44,7 +46,7 @@ export default function EditProjectPage({
 
   const [formData, setFormData] = useState<Project>({
     id: 0, title: "", description: "", tech: [],
-    link: "", github: "", categories: ["code"], visible: true,
+    link: "", github: "", categories: ["code"], visible: true, images: [],
   });
 
   const [techInput, setTechInput] = useState("");
@@ -63,7 +65,11 @@ export default function EditProjectPage({
             ? project.categories
             : project.category ? [project.category] : ["code"];
 
-        setFormData({ ...project, categories });
+        setFormData({
+          ...project,
+          categories,
+          images: Array.isArray(project.images) ? project.images : [],
+        });
         setTechInput(project.tech.join(", "));
       } catch (err: any) {
         setError(err.message || "An error occurred while fetching the project");
@@ -99,7 +105,12 @@ export default function EditProjectPage({
       const res = await fetch("/api/projects", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, tech: techArray, categories: formData.categories || ["code"] }),
+        body: JSON.stringify({
+          ...formData,
+          tech: techArray,
+          categories: formData.categories || ["code"],
+          images: formData.images || [],
+        }),
       });
       if (!res.ok) throw new Error("Failed to update project");
       setSuccess(true);
@@ -213,6 +224,12 @@ export default function EditProjectPage({
                   className={inputClass} placeholder="https://github.com/..." />
               </div>
             </div>
+
+            {/* Project Photos (stored in Neon DB) */}
+            <ProjectImageUploader
+              images={formData.images || []}
+              onChange={(images) => setFormData((prev) => ({ ...prev, images }))}
+            />
 
             <button type="submit" disabled={saving}
               className={`w-full py-4 px-6 rounded-xl font-bold transition-all duration-200 ${
